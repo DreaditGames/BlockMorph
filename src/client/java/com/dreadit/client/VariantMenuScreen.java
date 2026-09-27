@@ -68,6 +68,9 @@ public class VariantMenuScreen extends Screen {
 
             int requiredAmount = MorphManager.calculateCost(heldType, option);
             boolean canAfford = heldItem.getCount() >= requiredAmount;
+            Item boss = MorphManager.getBaseBlock(heldType);
+            MorphManager.MorphDef def = MorphManager.getDef(boss, option);
+            int yieldAmount = (def != null) ? def.variantYield : 1;
 
             String optionName = optionStack.getHoverName().getString();
             Component tooltipText = Component.literal(optionName + " (Costs: " + requiredAmount + ")");
@@ -98,9 +101,18 @@ public class VariantMenuScreen extends Screen {
                 int iconY = optionButton.getY() + 4;
 
                 guiGraphics.fakeItem(optionStack, iconX, iconY);
+                if (yieldAmount > 1) {
+                    guiGraphics.itemDecorations(
+                            this.font,
+                            optionStack,
+                            iconX,
+                            iconY,
+                            String.valueOf(yieldAmount)
+                    );
+                }
 
                 if (!canAfford) {
-                    guiGraphics.fill(iconX, iconY, iconX + 16, iconY + 16, 0x80FF0000);
+                    guiGraphics.fill(iconX, iconY, iconX + 16, iconY + 16, 0x80333333);
                 }
             });
         }

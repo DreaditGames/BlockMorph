@@ -63,6 +63,7 @@ public class MorphManager {
         registerWoodFamily(Items.POPLAR_PLANKS, Items.POPLAR_STAIRS, Items.POPLAR_SLAB, Items.POPLAR_FENCE, Items.POPLAR_FENCE_GATE, Items.POPLAR_DOOR, Items.POPLAR_TRAPDOOR, Items.POPLAR_SIGN, Items.POPLAR_HANGING_SIGN, Items.POPLAR_BUTTON, Items.POPLAR_PRESSURE_PLATE);
 
         addRecipe(Items.OAK_PLANKS, Items.CHISELED_BOOKSHELF, 7, 1);
+        addRecipe(Items.OAK_PLANKS, Items.LADDER, 1,1);
 
         //LOG FAMILIES
         registerLogFamily(Items.OAK_PLANKS, Items.OAK_LOG, Items.OAK_WOOD, Items.STRIPPED_OAK_LOG, Items.STRIPPED_OAK_WOOD, Items.OAK_SHELF);
@@ -87,44 +88,59 @@ public class MorphManager {
         registerStoneFamily(Items.STONE, Items.STONE_STAIRS, Items.STONE_SLAB, null);
         addRecipe(Items.STONE, Items.STONE_BUTTON, 1, 1);
         addRecipe(Items.STONE, Items.STONE_PRESSURE_PLATE, 2, 1);
-        addRecipe(Items.STONE, Items.SMOOTH_STONE, 1, 1);
-        addRecipe(Items.STONE, Items.SMOOTH_STONE_SLAB, 1, 2);
+
+        // Stone Brick Variants (Now mapped to STONE)
+        addRecipe(Items.STONE, Items.STONE_BRICKS, 1, 1);
+        registerStoneFamily(Items.STONE, Items.STONE_BRICK_STAIRS, Items.STONE_BRICK_SLAB, Items.STONE_BRICK_WALL);
+        addRecipe(Items.STONE, Items.CHISELED_STONE_BRICKS, 1, 1);
+
+        // === SMOOTH STONE FAMILY ===
+        addRecipe(Items.SMOOTH_STONE, Items.SMOOTH_STONE_SLAB, 1, 2);
+
 
         registerStoneFamily(Items.COBBLESTONE, Items.COBBLESTONE_STAIRS, Items.COBBLESTONE_SLAB, Items.COBBLESTONE_WALL);
         registerStoneFamily(Items.MOSSY_COBBLESTONE, Items.MOSSY_COBBLESTONE_STAIRS, Items.MOSSY_COBBLESTONE_SLAB, Items.MOSSY_COBBLESTONE_WALL);
-
-        // Stone Bricks & Chiseled Variant
-        registerStoneFamily(Items.STONE_BRICKS, Items.STONE_BRICK_STAIRS, Items.STONE_BRICK_SLAB, Items.STONE_BRICK_WALL);
-        addRecipe(Items.STONE_BRICKS, Items.CHISELED_STONE_BRICKS, 1, 1);
-
         registerStoneFamily(Items.MOSSY_STONE_BRICKS, Items.MOSSY_STONE_BRICK_STAIRS, Items.MOSSY_STONE_BRICK_SLAB, Items.MOSSY_STONE_BRICK_WALL);
 
-        // Deepslate & Chiseled Variant
-        registerStoneFamily(Items.DEEPSLATE_BRICKS, Items.DEEPSLATE_BRICK_STAIRS, Items.DEEPSLATE_BRICK_SLAB, Items.DEEPSLATE_BRICK_WALL);
-        addRecipe(Items.DEEPSLATE_BRICKS, Items.CHISELED_DEEPSLATE, 1, 1);
-
+        // === MEGA DEEPSLATE FAMILY ===
         registerStoneFamily(Items.COBBLED_DEEPSLATE, Items.COBBLED_DEEPSLATE_STAIRS, Items.COBBLED_DEEPSLATE_SLAB, Items.COBBLED_DEEPSLATE_WALL);
-        registerStoneFamily(Items.POLISHED_DEEPSLATE, Items.POLISHED_DEEPSLATE_STAIRS, Items.POLISHED_DEEPSLATE_SLAB, Items.POLISHED_DEEPSLATE_WALL);
-        registerStoneFamily(Items.DEEPSLATE_TILES, Items.DEEPSLATE_TILE_STAIRS, Items.DEEPSLATE_TILE_SLAB, Items.DEEPSLATE_TILE_WALL);
-        registerStoneFamily(Items.BLACKSTONE, Items.BLACKSTONE_STAIRS, Items.BLACKSTONE_SLAB, Items.BLACKSTONE_WALL);
-        registerStoneFamily(Items.POLISHED_BLACKSTONE_BRICKS, Items.POLISHED_BLACKSTONE_BRICK_STAIRS, Items.POLISHED_BLACKSTONE_BRICK_SLAB, Items.POLISHED_BLACKSTONE_BRICK_WALL);
-        registerStoneFamily(Items.BRICKS, Items.BRICK_STAIRS, Items.BRICK_SLAB, Items.BRICK_WALL);
+        addRecipe(Items.COBBLED_DEEPSLATE, Items.DEEPSLATE, 1, 1);
+        addRecipe(Items.COBBLED_DEEPSLATE, Items.POLISHED_DEEPSLATE, 1, 1);
+        registerStoneFamily(Items.COBBLED_DEEPSLATE, Items.POLISHED_DEEPSLATE_STAIRS, Items.POLISHED_DEEPSLATE_SLAB, Items.POLISHED_DEEPSLATE_WALL);
+        addRecipe(Items.COBBLED_DEEPSLATE, Items.DEEPSLATE_BRICKS, 1, 1);
+        registerStoneFamily(Items.COBBLED_DEEPSLATE, Items.DEEPSLATE_BRICK_STAIRS, Items.DEEPSLATE_BRICK_SLAB, Items.DEEPSLATE_BRICK_WALL);
+        addRecipe(Items.COBBLED_DEEPSLATE, Items.DEEPSLATE_TILES, 1, 1);
+        registerStoneFamily(Items.COBBLED_DEEPSLATE, Items.DEEPSLATE_TILE_STAIRS, Items.DEEPSLATE_TILE_SLAB, Items.DEEPSLATE_TILE_WALL);
+        addRecipe(Items.COBBLED_DEEPSLATE, Items.CHISELED_DEEPSLATE, 1, 1);
 
-        // Polished Blackstone & Chiseled Variant
-        registerStoneFamily(Items.POLISHED_BLACKSTONE, Items.POLISHED_BLACKSTONE_STAIRS, Items.POLISHED_BLACKSTONE_SLAB, Items.POLISHED_BLACKSTONE_WALL);
-        addRecipe(Items.POLISHED_BLACKSTONE, Items.POLISHED_BLACKSTONE_BUTTON, 1, 1);
-        addRecipe(Items.POLISHED_BLACKSTONE, Items.POLISHED_BLACKSTONE_PRESSURE_PLATE, 2, 1);
-        addRecipe(Items.POLISHED_BLACKSTONE, Items.CHISELED_POLISHED_BLACKSTONE, 1, 1);
+        // === MEGA BLACKSTONE FAMILY ===
+        registerStoneFamily(Items.BLACKSTONE, Items.BLACKSTONE_STAIRS, Items.BLACKSTONE_SLAB, Items.BLACKSTONE_WALL);
+        addRecipe(Items.BLACKSTONE, Items.POLISHED_BLACKSTONE, 1, 1);
+        registerStoneFamily(Items.BLACKSTONE, Items.POLISHED_BLACKSTONE_STAIRS, Items.POLISHED_BLACKSTONE_SLAB, Items.POLISHED_BLACKSTONE_WALL);
+        addRecipe(Items.BLACKSTONE, Items.POLISHED_BLACKSTONE_BUTTON, 1, 1);
+        addRecipe(Items.BLACKSTONE, Items.POLISHED_BLACKSTONE_PRESSURE_PLATE, 2, 1);
+        addRecipe(Items.BLACKSTONE, Items.CHISELED_POLISHED_BLACKSTONE, 1, 1);
+        addRecipe(Items.BLACKSTONE, Items.POLISHED_BLACKSTONE_BRICKS, 1, 1);
+        registerStoneFamily(Items.BLACKSTONE, Items.POLISHED_BLACKSTONE_BRICK_STAIRS, Items.POLISHED_BLACKSTONE_BRICK_SLAB, Items.POLISHED_BLACKSTONE_BRICK_WALL);
+
+        // === MEGA TUFF FAMILY ===
+        registerStoneFamily(Items.TUFF, Items.TUFF_STAIRS, Items.TUFF_SLAB, Items.TUFF_WALL);
+        addRecipe(Items.TUFF, Items.CHISELED_TUFF, 1, 1);
+        addRecipe(Items.TUFF, Items.POLISHED_TUFF, 1, 1);
+        registerStoneFamily(Items.TUFF, Items.POLISHED_TUFF_STAIRS, Items.POLISHED_TUFF_SLAB, Items.POLISHED_TUFF_WALL);
+        addRecipe(Items.TUFF, Items.TUFF_BRICKS, 1, 1);
+        registerStoneFamily(Items.TUFF, Items.TUFF_BRICK_STAIRS, Items.TUFF_BRICK_SLAB, Items.TUFF_BRICK_WALL);
+        addRecipe(Items.TUFF, Items.CHISELED_TUFF_BRICKS, 1, 1);
 
         // === SANDSTONE ===
         registerStoneFamily(Items.SANDSTONE, Items.SANDSTONE_STAIRS, Items.SANDSTONE_SLAB, Items.SANDSTONE_WALL);
         addRecipe(Items.SANDSTONE, Items.SAND, 1, 4);
         addRecipe(Items.SANDSTONE, Items.CUT_SANDSTONE, 1, 1);
         addRecipe(Items.SANDSTONE, Items.CHISELED_SANDSTONE, 1, 1);
-        addRecipe(Items.SANDSTONE, Items.SMOOTH_SANDSTONE, 1, 1);
-        addRecipe(Items.SANDSTONE, Items.SMOOTH_SANDSTONE_STAIRS, 1, 1);
-        addRecipe(Items.SANDSTONE, Items.SMOOTH_SANDSTONE_SLAB, 1, 2);
         addRecipe(Items.SANDSTONE, Items.CUT_STANDSTONE_SLAB, 1, 2);
+
+        // === SMOOTH SANDSTONE FAMILY ===
+        registerStoneFamily(Items.SMOOTH_SANDSTONE, Items.SMOOTH_SANDSTONE_STAIRS, Items.SMOOTH_SANDSTONE_SLAB, null);
 
         // === RED SANDSTONE ===
         registerStoneFamily(Items.RED_SANDSTONE, Items.RED_SANDSTONE_STAIRS, Items.RED_SANDSTONE_SLAB, Items.RED_SANDSTONE_WALL);
@@ -132,9 +148,9 @@ public class MorphManager {
         addRecipe(Items.RED_SANDSTONE, Items.CUT_RED_SANDSTONE, 1, 1);
         addRecipe(Items.RED_SANDSTONE, Items.CUT_RED_SANDSTONE_SLAB, 1, 2);
         addRecipe(Items.RED_SANDSTONE, Items.CHISELED_RED_SANDSTONE, 1, 1);
-        addRecipe(Items.RED_SANDSTONE, Items.SMOOTH_RED_SANDSTONE, 1, 1);
-        addRecipe(Items.RED_SANDSTONE, Items.SMOOTH_RED_SANDSTONE_STAIRS, 1, 1);
-        addRecipe(Items.RED_SANDSTONE, Items.SMOOTH_RED_SANDSTONE_SLAB, 1, 2);
+
+        // === SMOOTH RED SANDSTONE FAMILY ===
+        registerStoneFamily(Items.SMOOTH_RED_SANDSTONE, Items.SMOOTH_RED_SANDSTONE_STAIRS, Items.SMOOTH_RED_SANDSTONE_SLAB, null);
 
         // === QUARTZ ===
         registerStoneFamily(Items.QUARTZ_BLOCK, Items.QUARTZ_STAIRS, Items.QUARTZ_SLAB, null);
@@ -142,38 +158,54 @@ public class MorphManager {
         addRecipe(Items.QUARTZ_BLOCK, Items.CHISELED_QUARTZ_BLOCK, 1, 1);
         addRecipe(Items.QUARTZ_BLOCK, Items.QUARTZ_BRICKS, 1, 1);
         addRecipe(Items.QUARTZ_BLOCK, Items.QUARTZ_PILLAR, 1, 1);
-        addRecipe(Items.QUARTZ_BLOCK, Items.SMOOTH_QUARTZ, 1, 1);
-        addRecipe(Items.QUARTZ_BLOCK, Items.SMOOTH_QUARTZ_STAIRS, 1, 1);
-        addRecipe(Items.QUARTZ_BLOCK, Items.SMOOTH_QUARTZ_SLAB, 1, 2);
+
+        // === SMOOTH QUARTZ FAMILY ===
+        registerStoneFamily(Items.SMOOTH_QUARTZ, Items.SMOOTH_QUARTZ_STAIRS, Items.SMOOTH_QUARTZ_SLAB, null);
 
         // === RESIN ===
-        registerStoneFamily(Items.RESIN_BLOCK, null, null, null);
-        addRecipe(Items.RESIN_BLOCK, Items.RESIN_CLUMP, 1, 9);
-        addRecipe(Items.RESIN_BLOCK, Items.RESIN_BRICKS, 1, 1);
-        addRecipe(Items.RESIN_BLOCK, Items.RESIN_BRICK_STAIRS, 1, 1);
-        addRecipe(Items.RESIN_BLOCK, Items.RESIN_BRICK_SLAB, 1, 2);
-        addRecipe(Items.RESIN_BLOCK, Items.RESIN_BRICK_WALL, 1, 1);
-        addRecipe(Items.RESIN_BLOCK, Items.CHISELED_RESIN_BRICKS, 1, 1);
+        addRecipe(Items.RESIN_BLOCK, Items.RESIN_CLUMP, 1, 9); // 9 Clumps = 1 Block
 
-        // === IGNEOUS ROCKS ===
+        // === SMELTED RESIN BRICKS ===
+        registerStoneFamily(Items.RESIN_BRICKS, Items.RESIN_BRICK_STAIRS, Items.RESIN_BRICK_SLAB, Items.RESIN_BRICK_WALL);
+        addRecipe(Items.RESIN_BRICKS, Items.CHISELED_RESIN_BRICKS, 1, 1);
+        addRecipe(Items.RESIN_BRICKS, Items.RESIN_BRICK, 1, 4);
+
+        // === IGNEOUS MEGA FAMILIES ===
         registerStoneFamily(Items.GRANITE, Items.GRANITE_STAIRS, Items.GRANITE_SLAB, Items.GRANITE_WALL);
-        registerStoneFamily(Items.POLISHED_GRANITE, Items.POLISHED_GRANITE_STAIRS, Items.POLISHED_GRANITE_SLAB, null);
+        addRecipe(Items.GRANITE, Items.POLISHED_GRANITE, 1, 1);
+        registerStoneFamily(Items.GRANITE, Items.POLISHED_GRANITE_STAIRS, Items.POLISHED_GRANITE_SLAB, null);
+
         registerStoneFamily(Items.DIORITE, Items.DIORITE_STAIRS, Items.DIORITE_SLAB, Items.DIORITE_WALL);
-        registerStoneFamily(Items.POLISHED_DIORITE, Items.POLISHED_DIORITE_STAIRS, Items.POLISHED_DIORITE_SLAB, null);
+        addRecipe(Items.DIORITE, Items.POLISHED_DIORITE, 1, 1);
+        registerStoneFamily(Items.DIORITE, Items.POLISHED_DIORITE_STAIRS, Items.POLISHED_DIORITE_SLAB, null);
+
         registerStoneFamily(Items.ANDESITE, Items.ANDESITE_STAIRS, Items.ANDESITE_SLAB, Items.ANDESITE_WALL);
-        registerStoneFamily(Items.POLISHED_ANDESITE, Items.POLISHED_ANDESITE_STAIRS, Items.POLISHED_ANDESITE_SLAB, null);
+        addRecipe(Items.ANDESITE, Items.POLISHED_ANDESITE, 1, 1);
+        registerStoneFamily(Items.ANDESITE, Items.POLISHED_ANDESITE_STAIRS, Items.POLISHED_ANDESITE_SLAB, null);
+
+        // === CHAOS CUBED MEGA FAMILIES ===
+        registerStoneFamily(Items.CINNABAR, Items.CINNABAR_STAIRS, Items.CINNABAR_SLAB, Items.CINNABAR_WALL);
+        addRecipe(Items.CINNABAR, Items.POLISHED_CINNABAR, 1, 1);
+        registerStoneFamily(Items.CINNABAR, Items.POLISHED_CINNABAR_STAIRS, Items.POLISHED_CINNABAR_SLAB, Items.POLISHED_CINNABAR_WALL);
+        addRecipe(Items.CINNABAR, Items.CINNABAR_BRICKS, 1, 1);
+        registerStoneFamily(Items.CINNABAR, Items.CINNABAR_BRICK_STAIRS, Items.CINNABAR_BRICK_SLAB, Items.CINNABAR_BRICK_WALL);
+        addRecipe(Items.CINNABAR, Items.CHISELED_CINNABAR, 1, 1);
+
+        registerStoneFamily(Items.SULFUR, Items.SULFUR_STAIRS, Items.SULFUR_SLAB, Items.SULFUR_WALL);
+        addRecipe(Items.SULFUR, Items.POLISHED_SULFUR, 1, 1);
+        registerStoneFamily(Items.SULFUR, Items.POLISHED_SULFUR_STAIRS, Items.POLISHED_SULFUR_SLAB, Items.POLISHED_SULFUR_WALL);
+        addRecipe(Items.SULFUR, Items.SULFUR_BRICKS, 1, 1);
+        registerStoneFamily(Items.SULFUR, Items.SULFUR_BRICK_STAIRS, Items.SULFUR_BRICK_SLAB, Items.SULFUR_BRICK_WALL);
+        addRecipe(Items.SULFUR, Items.CHISELED_SULFUR, 1, 1);
 
         // === PRISMARINE & OCEAN ===
-        // Making Prismarine Shard the boss of both standard and brick variants
         addRecipe(Items.PRISMARINE_SHARD, Items.PRISMARINE, 4, 1);
         addRecipe(Items.PRISMARINE_SHARD, Items.PRISMARINE_STAIRS, 4, 1);
         addRecipe(Items.PRISMARINE_SHARD, Items.PRISMARINE_SLAB, 2, 1);
         addRecipe(Items.PRISMARINE_SHARD, Items.PRISMARINE_WALL, 4, 1);
-
         addRecipe(Items.PRISMARINE_SHARD, Items.PRISMARINE_BRICKS, 9, 1);
         addRecipe(Items.PRISMARINE_SHARD, Items.PRISMARINE_BRICK_STAIRS, 9, 1);
         addRecipe(Items.PRISMARINE_SHARD, Items.PRISMARINE_BRICK_SLAB, 9, 2);
-
         registerStoneFamily(Items.DARK_PRISMARINE, Items.DARK_PRISMARINE_STAIRS, Items.DARK_PRISMARINE_SLAB, null);
 
         // === NETHER & END ===
@@ -184,79 +216,46 @@ public class MorphManager {
         addRecipe(Items.BASALT, Items.SMOOTH_BASALT, 1, 1);
 
         registerStoneFamily(Items.RED_NETHER_BRICKS, Items.RED_NETHER_BRICK_STAIRS, Items.RED_NETHER_BRICK_SLAB, Items.RED_NETHER_BRICK_WALL);
-        registerStoneFamily(Items.END_STONE_BRICKS, Items.END_STONE_BRICK_STAIRS, Items.END_STONE_BRICK_SLAB, Items.END_STONE_BRICK_WALL);
+        registerStoneFamily(Items.END_STONE, Items.END_STONE_BRICK_STAIRS, Items.END_STONE_BRICK_SLAB, Items.END_STONE_BRICK_WALL);
+        addRecipe(Items.END_STONE, Items.END_STONE_BRICKS, 1, 1);
         registerStoneFamily(Items.PURPUR_BLOCK, Items.PURPUR_STAIRS, Items.PURPUR_SLAB, null);
         addRecipe(Items.PURPUR_BLOCK, Items.PURPUR_PILLAR, 1, 1);
 
-        // === Mud, Bamboo, Tuff ===
+        // === Mud, Bamboo===
         addRecipe(Items.BAMBOO_PLANKS, Items.BAMBOO_MOSAIC, 1, 1);
         addRecipe(Items.BAMBOO_PLANKS, Items.BAMBOO_MOSAIC_STAIRS, 1, 1);
         addRecipe(Items.BAMBOO_PLANKS, Items.BAMBOO_MOSAIC_SLAB, 1, 2);
-
         registerStoneFamily(Items.MUD_BRICKS, Items.MUD_BRICK_STAIRS, Items.MUD_BRICK_SLAB, Items.MUD_BRICK_WALL);
         addRecipe(Items.MUD, Items.DIRT, 1, 1);
-
-        registerStoneFamily(Items.TUFF, Items.TUFF_STAIRS, Items.TUFF_SLAB, Items.TUFF_WALL);
-        addRecipe(Items.TUFF, Items.CHISELED_TUFF, 1, 1);
-
-        registerStoneFamily(Items.POLISHED_TUFF, Items.POLISHED_TUFF_STAIRS, Items.POLISHED_TUFF_SLAB, Items.POLISHED_TUFF_WALL);
-
-        registerStoneFamily(Items.TUFF_BRICKS, Items.TUFF_BRICK_STAIRS, Items.TUFF_BRICK_SLAB, Items.TUFF_BRICK_WALL);
-        addRecipe(Items.TUFF_BRICKS, Items.CHISELED_TUFF_BRICKS, 1, 1);
-
-        // === CHAOS CUBED UPDATE (Sulfur Caves) ===
-        registerStoneFamily(Items.CINNABAR, Items.CINNABAR_STAIRS, Items.CINNABAR_SLAB, Items.CINNABAR_WALL);
-        registerStoneFamily(Items.POLISHED_CINNABAR, Items.POLISHED_CINNABAR_STAIRS, Items.POLISHED_CINNABAR_SLAB, Items.POLISHED_CINNABAR_WALL);
-        registerStoneFamily(Items.CINNABAR_BRICKS, Items.CINNABAR_BRICK_STAIRS, Items.CINNABAR_BRICK_SLAB, Items.CINNABAR_BRICK_WALL);
-        addRecipe(Items.CINNABAR_BRICKS, Items.CHISELED_CINNABAR, 1, 1);
-
-        registerStoneFamily(Items.SULFUR, Items.SULFUR_STAIRS, Items.SULFUR_SLAB, Items.SULFUR_WALL);
-        registerStoneFamily(Items.POLISHED_SULFUR, Items.POLISHED_SULFUR_STAIRS, Items.POLISHED_SULFUR_SLAB, Items.POLISHED_SULFUR_WALL);
-        registerStoneFamily(Items.SULFUR_BRICKS, Items.SULFUR_BRICK_STAIRS, Items.SULFUR_BRICK_SLAB, Items.SULFUR_BRICK_WALL);
-        addRecipe(Items.SULFUR_BRICKS, Items.CHISELED_SULFUR, 1, 1);
-
-        // === MEGA UNWAXED COPPER FAMILY ===
-        Item unwaxedBoss = Items.COPPER_BLOCK.weathering().unaffected();
-        addRecipe(unwaxedBoss, Items.COPPER_INGOT, 1, 9);
-
-
-        registerCopperStage(unwaxedBoss, Items.COPPER_BLOCK.weathering().unaffected(), Items.CUT_COPPER.weathering().unaffected(), Items.CHISELED_COPPER.weathering().unaffected(), Items.COPPER_GRATE.weathering().unaffected(), Items.CUT_COPPER_STAIRS.weathering().unaffected(), Items.CUT_COPPER_SLAB.weathering().unaffected(), Items.COPPER_DOOR.weathering().unaffected(), Items.COPPER_TRAPDOOR.weathering().unaffected());
-        registerCopperStage(unwaxedBoss, Items.COPPER_BLOCK.weathering().exposed(), Items.CUT_COPPER.weathering().exposed(), Items.CHISELED_COPPER.weathering().exposed(), Items.COPPER_GRATE.weathering().exposed(), Items.CUT_COPPER_STAIRS.weathering().exposed(), Items.CUT_COPPER_SLAB.weathering().exposed(), Items.COPPER_DOOR.weathering().exposed(), Items.COPPER_TRAPDOOR.weathering().exposed());
-        registerCopperStage(unwaxedBoss, Items.COPPER_BLOCK.weathering().weathered(), Items.CUT_COPPER.weathering().weathered(), Items.CHISELED_COPPER.weathering().weathered(), Items.COPPER_GRATE.weathering().weathered(), Items.CUT_COPPER_STAIRS.weathering().weathered(), Items.CUT_COPPER_SLAB.weathering().weathered(), Items.COPPER_DOOR.weathering().weathered(), Items.COPPER_TRAPDOOR.weathering().weathered());
-        registerCopperStage(unwaxedBoss, Items.COPPER_BLOCK.weathering().oxidized(), Items.CUT_COPPER.weathering().oxidized(), Items.CHISELED_COPPER.weathering().oxidized(), Items.COPPER_GRATE.weathering().oxidized(), Items.CUT_COPPER_STAIRS.weathering().oxidized(), Items.CUT_COPPER_SLAB.weathering().oxidized(), Items.COPPER_DOOR.weathering().oxidized(), Items.COPPER_TRAPDOOR.weathering().oxidized());
-
-        addRecipe(unwaxedBoss, Items.COPPER_BARS.weathering().unaffected(), 1, 24);
-        addRecipe(unwaxedBoss, Items.COPPER_BARS.weathering().exposed(), 1, 24);
-        addRecipe(unwaxedBoss, Items.COPPER_BARS.weathering().weathered(), 1, 24);
-        addRecipe(unwaxedBoss, Items.COPPER_BARS.weathering().oxidized(), 1, 24);
-
-        addRecipe(unwaxedBoss, Items.COPPER_CHAIN.weathering().unaffected(), 1, 9);
-        addRecipe(unwaxedBoss, Items.COPPER_CHAIN.weathering().exposed(), 1, 9);
-        addRecipe(unwaxedBoss, Items.COPPER_CHAIN.weathering().weathered(), 1, 9);
-        addRecipe(unwaxedBoss, Items.COPPER_CHAIN.weathering().oxidized(), 1, 9);
 
         // === GOLD MEGA FAMILY ===
         addRecipe(Items.GOLD_INGOT, Items.GOLD_BLOCK, 9, 1); // 9 Ingots = 1 Block
         addRecipe(Items.GOLD_INGOT, Items.GOLD_NUGGET, 1, 9);
         addRecipe(Items.GOLD_INGOT, Items.LIGHT_WEIGHTED_PRESSURE_PLATE, 2, 1);
 
-        // === MEGA WAXED COPPER FAMILY ===
-        Item waxedBoss = Items.COPPER_BLOCK.waxed().unaffected();
+        // === 1. UNWAXED COPPER ITEMS (INGOT BOSS) ===
+        Item copperIngot = Items.COPPER_INGOT;
 
-        registerCopperStage(waxedBoss, Items.COPPER_BLOCK.waxed().unaffected(), Items.CUT_COPPER.waxed().unaffected(), Items.CHISELED_COPPER.waxed().unaffected(), Items.COPPER_GRATE.waxed().unaffected(), Items.CUT_COPPER_STAIRS.waxed().unaffected(), Items.CUT_COPPER_SLAB.waxed().unaffected(), Items.COPPER_DOOR.waxed().unaffected(), Items.COPPER_TRAPDOOR.waxed().unaffected());
-        registerCopperStage(waxedBoss, Items.COPPER_BLOCK.waxed().exposed(), Items.CUT_COPPER.waxed().exposed(), Items.CHISELED_COPPER.waxed().exposed(), Items.COPPER_GRATE.waxed().exposed(), Items.CUT_COPPER_STAIRS.waxed().exposed(), Items.CUT_COPPER_SLAB.waxed().exposed(), Items.COPPER_DOOR.waxed().exposed(), Items.COPPER_TRAPDOOR.waxed().exposed());
-        registerCopperStage(waxedBoss, Items.COPPER_BLOCK.waxed().weathered(), Items.CUT_COPPER.waxed().weathered(), Items.CHISELED_COPPER.waxed().weathered(), Items.COPPER_GRATE.waxed().weathered(), Items.CUT_COPPER_STAIRS.waxed().weathered(), Items.CUT_COPPER_SLAB.waxed().weathered(), Items.COPPER_DOOR.waxed().weathered(), Items.COPPER_TRAPDOOR.waxed().weathered());
-        registerCopperStage(waxedBoss, Items.COPPER_BLOCK.waxed().oxidized(), Items.CUT_COPPER.waxed().oxidized(), Items.CHISELED_COPPER.waxed().oxidized(), Items.COPPER_GRATE.waxed().oxidized(), Items.CUT_COPPER_STAIRS.waxed().oxidized(), Items.CUT_COPPER_SLAB.waxed().oxidized(), Items.COPPER_DOOR.waxed().oxidized(), Items.COPPER_TRAPDOOR.waxed().oxidized());
+        registerCopperItems(copperIngot, Items.COPPER_DOOR.weathering().unaffected(), Items.COPPER_TRAPDOOR.weathering().unaffected(), Items.COPPER_BARS.weathering().unaffected(), Items.COPPER_CHAIN.weathering().unaffected(), Items.LIGHTNING_ROD.weathering().unaffected());
+        registerCopperItems(copperIngot, Items.COPPER_DOOR.weathering().exposed(), Items.COPPER_TRAPDOOR.weathering().exposed(), Items.COPPER_BARS.weathering().exposed(), Items.COPPER_CHAIN.weathering().exposed(), Items.LIGHTNING_ROD.weathering().exposed());
+        registerCopperItems(copperIngot, Items.COPPER_DOOR.weathering().weathered(), Items.COPPER_TRAPDOOR.weathering().weathered(), Items.COPPER_BARS.weathering().weathered(), Items.COPPER_CHAIN.weathering().weathered(), Items.LIGHTNING_ROD.weathering().weathered());
+        registerCopperItems(copperIngot, Items.COPPER_DOOR.weathering().oxidized(), Items.COPPER_TRAPDOOR.weathering().oxidized(), Items.COPPER_BARS.weathering().oxidized(), Items.COPPER_CHAIN.weathering().oxidized(), Items.LIGHTNING_ROD.weathering().oxidized());
 
-        addRecipe(waxedBoss, Items.COPPER_BARS.waxed().unaffected(), 1, 24);
-        addRecipe(waxedBoss, Items.COPPER_BARS.waxed().exposed(), 1, 24);
-        addRecipe(waxedBoss, Items.COPPER_BARS.waxed().weathered(), 1, 24);
-        addRecipe(waxedBoss, Items.COPPER_BARS.waxed().oxidized(), 1, 24);
+        // === 2. UNWAXED COPPER BLOCKS (BLOCK BOSS) ===
+        Item unwaxedBlockBoss = Items.COPPER_BLOCK.weathering().unaffected();
 
-        addRecipe(waxedBoss, Items.COPPER_CHAIN.waxed().unaffected(), 1, 9);
-        addRecipe(waxedBoss, Items.COPPER_CHAIN.waxed().exposed(), 1, 9);
-        addRecipe(waxedBoss, Items.COPPER_CHAIN.waxed().weathered(), 1, 9);
-        addRecipe(waxedBoss, Items.COPPER_CHAIN.waxed().oxidized(), 1, 9);
+        registerCopperBlocks(unwaxedBlockBoss, Items.COPPER_BLOCK.weathering().unaffected(), Items.CUT_COPPER.weathering().unaffected(), Items.CHISELED_COPPER.weathering().unaffected(), Items.COPPER_GRATE.weathering().unaffected(), Items.CUT_COPPER_STAIRS.weathering().unaffected(), Items.CUT_COPPER_SLAB.weathering().unaffected());
+        registerCopperBlocks(unwaxedBlockBoss, Items.COPPER_BLOCK.weathering().exposed(), Items.CUT_COPPER.weathering().exposed(), Items.CHISELED_COPPER.weathering().exposed(), Items.COPPER_GRATE.weathering().exposed(), Items.CUT_COPPER_STAIRS.weathering().exposed(), Items.CUT_COPPER_SLAB.weathering().exposed());
+        registerCopperBlocks(unwaxedBlockBoss, Items.COPPER_BLOCK.weathering().weathered(), Items.CUT_COPPER.weathering().weathered(), Items.CHISELED_COPPER.weathering().weathered(), Items.COPPER_GRATE.weathering().weathered(), Items.CUT_COPPER_STAIRS.weathering().weathered(), Items.CUT_COPPER_SLAB.weathering().weathered());
+        registerCopperBlocks(unwaxedBlockBoss, Items.COPPER_BLOCK.weathering().oxidized(), Items.CUT_COPPER.weathering().oxidized(), Items.CHISELED_COPPER.weathering().oxidized(), Items.COPPER_GRATE.weathering().oxidized(), Items.CUT_COPPER_STAIRS.weathering().oxidized(), Items.CUT_COPPER_SLAB.weathering().oxidized());
+
+        // === 3. WAXED COPPER BLOCKS (BLOCK BOSS) ===
+        Item waxedBlockBoss = Items.COPPER_BLOCK.waxed().unaffected();
+
+        registerCopperBlocks(waxedBlockBoss, Items.COPPER_BLOCK.waxed().unaffected(), Items.CUT_COPPER.waxed().unaffected(), Items.CHISELED_COPPER.waxed().unaffected(), Items.COPPER_GRATE.waxed().unaffected(), Items.CUT_COPPER_STAIRS.waxed().unaffected(), Items.CUT_COPPER_SLAB.waxed().unaffected());
+        registerCopperBlocks(waxedBlockBoss, Items.COPPER_BLOCK.waxed().exposed(), Items.CUT_COPPER.waxed().exposed(), Items.CHISELED_COPPER.waxed().exposed(), Items.COPPER_GRATE.waxed().exposed(), Items.CUT_COPPER_STAIRS.waxed().exposed(), Items.CUT_COPPER_SLAB.waxed().exposed());
+        registerCopperBlocks(waxedBlockBoss, Items.COPPER_BLOCK.waxed().weathered(), Items.CUT_COPPER.waxed().weathered(), Items.CHISELED_COPPER.waxed().weathered(), Items.COPPER_GRATE.waxed().weathered(), Items.CUT_COPPER_STAIRS.waxed().weathered(), Items.CUT_COPPER_SLAB.waxed().weathered());
+        registerCopperBlocks(waxedBlockBoss, Items.COPPER_BLOCK.waxed().oxidized(), Items.CUT_COPPER.waxed().oxidized(), Items.CHISELED_COPPER.waxed().oxidized(), Items.COPPER_GRATE.waxed().oxidized(), Items.CUT_COPPER_STAIRS.waxed().oxidized(), Items.CUT_COPPER_SLAB.waxed().oxidized());
 
         // === COPPER BULB FAMILIES (Protects Blaze Rods) ===
         Item unwaxedBulbBoss = Items.COPPER_BULB.weathering().unaffected();
@@ -341,14 +340,14 @@ public class MorphManager {
         addRecipe(Items.DYED_TERRACOTTA.black(), Items.GLAZED_TERRACOTTA.black(), 1, 1);
 
         // === CRACKED VARIANTS (1:1 Smelting Bypass) ===
-        addRecipe(Items.STONE_BRICKS, Items.CRACKED_STONE_BRICKS, 1, 1);
-        addRecipe(Items.DEEPSLATE_BRICKS, Items.CRACKED_DEEPSLATE_BRICKS, 1, 1);
-        addRecipe(Items.DEEPSLATE_TILES, Items.CRACKED_DEEPSLATE_TILES, 1, 1);
-        addRecipe(Items.POLISHED_BLACKSTONE_BRICKS, Items.CRACKED_POLISHED_BLACKSTONE_BRICKS, 1, 1);
+        addRecipe(Items.STONE, Items.CRACKED_STONE_BRICKS, 1, 1);
+        addRecipe(Items.COBBLED_DEEPSLATE, Items.CRACKED_DEEPSLATE_BRICKS, 1, 1);
+        addRecipe(Items.COBBLED_DEEPSLATE, Items.CRACKED_DEEPSLATE_TILES, 1, 1);
+        addRecipe(Items.BLACKSTONE, Items.CRACKED_POLISHED_BLACKSTONE_BRICKS, 1, 1);
         addRecipe(Items.NETHER_BRICKS, Items.CRACKED_NETHER_BRICKS, 1, 1);
 
         // === RESOURCES, CROPS & MISC ===
-        addRecipe(Items.GLASS, Items.GLASS_PANE, 3, 8);
+        addRecipe(Items.GLASS, Items.GLASS_PANE, 1, 3);
         addRecipe(Items.PURPUR_BLOCK, Items.POPPED_CHORUS_FRUIT, 1, 4);
         addRecipe(Items.NETHER_BRICKS, Items.NETHER_BRICK, 1, 4); // Items.NETHER_BRICK is the item, Items.NETHER_BRICKS is the block
         addRecipe(Items.COAL_BLOCK, Items.COAL, 1, 9);
@@ -374,6 +373,7 @@ public class MorphManager {
         // === CLAY, SNOW & GLOWSTONE (1:4) ===
         addRecipe(Items.CLAY, Items.CLAY_BALL, 1, 4);
         addRecipe(Items.SNOW_BLOCK, Items.SNOWBALL, 1, 4);
+        addRecipe(Items.SNOW_BLOCK, Items.SNOW, 1, 2);
         addRecipe(Items.GLOWSTONE, Items.GLOWSTONE_DUST, 1, 4);
         addRecipe(Items.MAGMA_BLOCK, Items.MAGMA_CREAM, 1,4);
         addRecipe(Items.RAW_COPPER_BLOCK, Items.RAW_COPPER, 1, 9);
@@ -417,11 +417,11 @@ public class MorphManager {
     }
 
     private static void registerColorFamily(Item wool, Item carpet, Item cushion, Item woolStairs, Item woolSlab, Item glass, Item pane) {
-        if (carpet != null) addRecipe(wool, carpet, 2, 3);
-        if (cushion != null) addRecipe(wool, cushion, 3, 2);
+        if (carpet != null) addRecipe(wool, carpet, 1, 2);
+        if (cushion != null) addRecipe(wool, cushion, 1, 1);
         if (woolStairs != null) addRecipe(wool, woolStairs, 1, 1);
         if (woolSlab != null) addRecipe(wool, woolSlab, 1, 2);
-        if (pane != null) addRecipe(glass, pane, 3, 8);
+        if (pane != null) addRecipe(glass, pane, 1, 3);
     }
 
     private static void registerConcreteFamily(Item powder, Item concrete, Item stairs, Item slab) {
@@ -430,19 +430,21 @@ public class MorphManager {
         if (slab != null) addRecipe(powder, slab, 1, 2);
     }
 
-    private static void registerCopperStage(Item masterBoss, Item stageBlock, Item cut, Item chiseled, Item grate, Item stairs, Item slab, Item door, Item trapdoor) {
-        // If the stage block isn't the boss itself, allow morphing between stages (1:1)
-        if (masterBoss != stageBlock) addRecipe(masterBoss, stageBlock, 1, 1);
+    private static void registerCopperItems(Item ingotBoss, Item door, Item trapdoor, Item bars, Item chain, Item rod) {
+        if (door != null) addRecipe(ingotBoss, door, 2, 1);
+        if (trapdoor != null) addRecipe(ingotBoss, trapdoor, 4, 1);
+        if (bars != null) addRecipe(ingotBoss, bars, 1, 3);
+        if (chain != null) addRecipe(ingotBoss, chain, 1, 1);
+        if (rod != null) addRecipe(ingotBoss, rod, 3, 1);
+    }
 
-        if (cut != null) addRecipe(masterBoss, cut, 1, 4);
-        if (chiseled != null) addRecipe(masterBoss, chiseled, 1, 4);
-        if (grate != null) addRecipe(masterBoss, grate, 1, 4);
-        if (stairs != null) addRecipe(masterBoss, stairs, 1, 4);
-        if (slab != null) addRecipe(masterBoss, slab, 1, 8);
-
-        // Copper Doors use Blocks in vanilla, not ingots! (6 blocks = 3 doors -> 2 blocks per door)
-        if (door != null) addRecipe(masterBoss, door, 2, 1);
-        if (trapdoor != null) addRecipe(masterBoss, trapdoor, 3, 1);
+    private static void registerCopperBlocks(Item blockBoss, Item stageBlock, Item cut, Item chiseled, Item grate, Item stairs, Item slab) {
+        if (blockBoss != stageBlock) addRecipe(blockBoss, stageBlock, 1, 1);
+        if (cut != null) addRecipe(blockBoss, cut, 1, 4);
+        if (chiseled != null) addRecipe(blockBoss, chiseled, 1, 4);
+        if (grate != null) addRecipe(blockBoss, grate, 1, 1);
+        if (stairs != null) addRecipe(blockBoss, stairs, 1, 4);
+        if (slab != null) addRecipe(blockBoss, slab, 1, 8);
     }
 
     private static void registerMetalFamily(Item ingot, Item door, Item trapdoor) {

@@ -62,9 +62,6 @@ public class MorphManager {
         registerWoodFamily(Items.PALE_OAK_PLANKS, Items.PALE_OAK_STAIRS, Items.PALE_OAK_SLAB, Items.PALE_OAK_FENCE, Items.PALE_OAK_FENCE_GATE, Items.PALE_OAK_DOOR, Items.PALE_OAK_TRAPDOOR, Items.PALE_OAK_SIGN, Items.PALE_OAK_HANGING_SIGN, Items.PALE_OAK_BUTTON, Items.PALE_OAK_PRESSURE_PLATE);
         registerWoodFamily(Items.POPLAR_PLANKS, Items.POPLAR_STAIRS, Items.POPLAR_SLAB, Items.POPLAR_FENCE, Items.POPLAR_FENCE_GATE, Items.POPLAR_DOOR, Items.POPLAR_TRAPDOOR, Items.POPLAR_SIGN, Items.POPLAR_HANGING_SIGN, Items.POPLAR_BUTTON, Items.POPLAR_PRESSURE_PLATE);
 
-        addRecipe(Items.OAK_PLANKS, Items.CHISELED_BOOKSHELF, 7, 1);
-        addRecipe(Items.OAK_PLANKS, Items.LADDER, 1,1);
-
         //LOG FAMILIES
         registerLogFamily(Items.OAK_PLANKS, Items.OAK_LOG, Items.OAK_WOOD, Items.STRIPPED_OAK_LOG, Items.STRIPPED_OAK_WOOD, Items.OAK_SHELF);
         registerLogFamily(Items.SPRUCE_PLANKS, Items.SPRUCE_LOG, Items.SPRUCE_WOOD, Items.STRIPPED_SPRUCE_LOG, Items.STRIPPED_SPRUCE_WOOD, Items.SPRUCE_SHELF);
@@ -78,6 +75,9 @@ public class MorphManager {
         registerLogFamily(Items.WARPED_PLANKS, Items.WARPED_STEM, Items.WARPED_HYPHAE, Items.STRIPPED_WARPED_STEM, Items.STRIPPED_WARPED_HYPHAE, Items.WARPED_SHELF);
         registerLogFamily(Items.PALE_OAK_PLANKS, Items.PALE_OAK_LOG, Items.PALE_OAK_WOOD, Items.STRIPPED_PALE_OAK_LOG, Items.STRIPPED_PALE_OAK_WOOD, Items.PALE_OAK_SHELF);
         registerLogFamily(Items.POPLAR_PLANKS, Items.POPLAR_LOG, Items.POPLAR_WOOD, Items.STRIPPED_POPLAR_LOG, Items.STRIPPED_POPLAR_WOOD, Items.POPLAR_SHELF);
+
+        addRecipe(Items.OAK_PLANKS, Items.CHISELED_BOOKSHELF, 7, 1);
+        addRecipe(Items.OAK_PLANKS, Items.LADDER, 1,1);
 
         // Bamboo math
         addRecipe(Items.BAMBOO_PLANKS, Items.BAMBOO_BLOCK, 2, 1);

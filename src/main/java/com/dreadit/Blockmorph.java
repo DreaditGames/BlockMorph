@@ -16,6 +16,7 @@ public class Blockmorph implements ModInitializer {
 
 		ServerPlayNetworking.registerGlobalReceiver(MorphPayload.ID, (payload, context) -> {
 			context.server().execute(() -> {
+				// --- RESTORED VARIABLE DECLARATIONS ---
 				ServerPlayer player = context.player();
 				ItemStack heldItem = player.getMainHandItem();
 
@@ -28,38 +29,38 @@ public class Blockmorph implements ModInitializer {
 				Item baseBlock = MorphManager.getBaseBlock(heldType);
 
 				if (baseBlock != MorphManager.getBaseBlock(targetType)) return;
+				// --------------------------------------
 
 				int maxHeld = heldItem.getCount();
 
-
 				int heldCost = (heldType == baseBlock) ? 1 : MorphManager.getDef(baseBlock, heldType).baseCost;
 				int heldYield = (heldType == baseBlock) ? 1 : MorphManager.getDef(baseBlock, heldType).variantYield;
-
 				int targetCost = (targetType == baseBlock) ? 1 : MorphManager.getDef(baseBlock, targetType).baseCost;
 				int targetYield = (targetType == baseBlock) ? 1 : MorphManager.getDef(baseBlock, targetType).variantYield;
 
-
 				int maxConversions = maxHeld / heldYield;
 				int maxBaseAvailable = maxConversions * heldCost;
+				int absoluteMaxBatches = maxBaseAvailable / targetCost;
 
+				if (absoluteMaxBatches < 1) return;
 
-				if (maxBaseAvailable < targetCost) return;
-
-				int baseToUse = 0;
-				if (payload.morphAll()) {
-					int targetBatches = maxBaseAvailable / targetCost;
-					baseToUse = targetBatches * targetCost;
+				int targetBatches;
+				if (payload.batchCount() == -1) {
+					targetBatches = absoluteMaxBatches; // Shift-click MAX
 				} else {
-					baseToUse = targetCost;
+					// Clamp the requested amount to what the player can actually afford
+					targetBatches = Math.min(payload.batchCount(), absoluteMaxBatches);
 				}
 
+				int baseToUse = targetBatches * targetCost;
 				int conversionsUsed = (int) Math.ceil((double) baseToUse / heldCost);
 				int itemsToConsume = conversionsUsed * heldYield;
 
 				int actualBaseGenerated = conversionsUsed * heldCost;
-				int targetBatchesCreated = actualBaseGenerated / targetCost;
-				int targetItemsToGive = targetBatchesCreated * targetYield;
-				int leftoverBase = actualBaseGenerated % targetCost;
+				int targetItemsToGive = targetBatches * targetYield;
+
+				// Subtraction guarantees exact change, unlike modulo
+				int leftoverBase = actualBaseGenerated - baseToUse;
 
 				heldItem.shrink(itemsToConsume);
 

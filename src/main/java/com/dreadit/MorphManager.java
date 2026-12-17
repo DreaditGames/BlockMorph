@@ -132,6 +132,14 @@ public class MorphManager {
         registerStoneFamily(Items.TUFF, Items.TUFF_BRICK_STAIRS, Items.TUFF_BRICK_SLAB, Items.TUFF_BRICK_WALL);
         addRecipe(Items.TUFF, Items.CHISELED_TUFF_BRICKS, 1, 1);
 
+        // === MEGA CALCITE FAMILY ===
+        registerStoneFamily(Items.CALCITE, Items.CALCITE_STAIRS, Items.CALCITE_SLAB, Items.CALCITE_WALL);
+        addRecipe(Items.CALCITE, Items.CALCITE_PILLAR, 1, 1);
+        addRecipe(Items.CALCITE, Items.POLISHED_CALCITE, 1, 1);
+        registerStoneFamily(Items.CALCITE, Items.POLISHED_CALCITE_STAIRS, Items.POLISHED_CALCITE_SLAB, Items.POLISHED_CALCITE_WALL);
+        addRecipe(Items.CALCITE, Items.POLISHED_CALCITE_BRICKS, 1, 1);
+        registerStoneFamily(Items.CALCITE, Items.POLISHED_CALCITE_BRICK_STAIRS, Items.POLISHED_CALCITE_BRICK_SLAB, Items.POLISHED_CALCITE_BRICK_WALL);
+
         // === SANDSTONE ===
         registerStoneFamily(Items.SANDSTONE, Items.SANDSTONE_STAIRS, Items.SANDSTONE_SLAB, Items.SANDSTONE_WALL);
         addRecipe(Items.SANDSTONE, Items.SAND, 1, 4);
@@ -276,14 +284,16 @@ public class MorphManager {
         addRecipe(Items.IRON_INGOT, Items.HEAVY_WEIGHTED_PRESSURE_PLATE, 2, 1);
         addRecipe(Items.IRON_INGOT, Items.IRON_NUGGET, 1, 9);
 
-        registerMetalFamily(Items.COPPER_INGOT, Items.COPPER_DOOR.weathering().unaffected(), Items.COPPER_TRAPDOOR.weathering().unaffected());
-        registerMetalFamily(Items.COPPER_INGOT, Items.COPPER_DOOR.weathering().exposed(), Items.COPPER_TRAPDOOR.weathering().exposed());
-        registerMetalFamily(Items.COPPER_INGOT, Items.COPPER_DOOR.weathering().weathered(), Items.COPPER_TRAPDOOR.weathering().weathered());
-        registerMetalFamily(Items.COPPER_INGOT, Items.COPPER_DOOR.weathering().oxidized(), Items.COPPER_TRAPDOOR.weathering().oxidized());
-        registerMetalFamily(Items.COPPER_INGOT, Items.COPPER_DOOR.waxed().unaffected(), Items.COPPER_TRAPDOOR.waxed().unaffected());
-        registerMetalFamily(Items.COPPER_INGOT, Items.COPPER_DOOR.waxed().exposed(), Items.COPPER_TRAPDOOR.waxed().exposed());
-        registerMetalFamily(Items.COPPER_INGOT, Items.COPPER_DOOR.waxed().weathered(), Items.COPPER_TRAPDOOR.waxed().weathered());
-        registerMetalFamily(Items.COPPER_INGOT, Items.COPPER_DOOR.waxed().oxidized(), Items.COPPER_TRAPDOOR.waxed().oxidized());
+// === WAXED COPPER DOORS & TRAPDOORS (Protects Honeycomb) ===
+        Item waxedDoorBoss = Items.COPPER_DOOR.waxed().unaffected();
+        addRecipe(waxedDoorBoss, Items.COPPER_DOOR.waxed().exposed(), 1, 1);
+        addRecipe(waxedDoorBoss, Items.COPPER_DOOR.waxed().weathered(), 1, 1);
+        addRecipe(waxedDoorBoss, Items.COPPER_DOOR.waxed().oxidized(), 1, 1);
+
+        Item waxedTrapdoorBoss = Items.COPPER_TRAPDOOR.waxed().unaffected();
+        addRecipe(waxedTrapdoorBoss, Items.COPPER_TRAPDOOR.waxed().exposed(), 1, 1);
+        addRecipe(waxedTrapdoorBoss, Items.COPPER_TRAPDOOR.waxed().weathered(), 1, 1);
+        addRecipe(waxedTrapdoorBoss, Items.COPPER_TRAPDOOR.waxed().oxidized(), 1, 1);
 
         // === ALL COLORS ===
         registerColorFamily(Items.WOOL.white(), Items.CARPET.white(), Items.CUSHION.white(), Items.WOOL_STAIRS.white(), Items.WOOL_SLAB.white(), Items.STAINED_GLASS.white(), Items.STAINED_GLASS_PANE.white());
@@ -370,21 +380,29 @@ public class MorphManager {
         addRecipe(Items.REDSTONE_BLOCK, Items.REDSTONE, 1, 9);
         addRecipe(Items.SLIME_BLOCK, Items.SLIME_BALL, 1, 9);
 
-        // === CLAY, SNOW & GLOWSTONE (1:4) ===
+        // === CLAY, SNOW, ICE & GLOWSTONE (1:4) ===
         addRecipe(Items.CLAY, Items.CLAY_BALL, 1, 4);
-        addRecipe(Items.SNOW_BLOCK, Items.SNOWBALL, 1, 4);
-        addRecipe(Items.SNOW_BLOCK, Items.SNOW, 1, 2);
         addRecipe(Items.GLOWSTONE, Items.GLOWSTONE_DUST, 1, 4);
         addRecipe(Items.MAGMA_BLOCK, Items.MAGMA_CREAM, 1,4);
         addRecipe(Items.RAW_COPPER_BLOCK, Items.RAW_COPPER, 1, 9);
         addRecipe(Items.NETHERITE_BLOCK, Items.NETHERITE_INGOT, 1, 9);
         addRecipe(Items.BRICKS, Items.BRICK, 1, 4);
+
         addRecipe(Items.PACKED_ICE, Items.ICE, 1, 9);
-        addRecipe(Items.BLUE_ICE, Items.PACKED_ICE, 1, 9);
+        addRecipe(Items.PACKED_ICE, Items.BLUE_ICE, 9, 1);
+        addRecipe(Items.PACKED_ICE, Items.PACKED_ICE_BRICKS, 1, 1);
+        registerStoneFamily(Items.PACKED_ICE, Items.PACKED_ICE_BRICK_STAIRS, Items.PACKED_ICE_BRICK_SLAB, Items.PACKED_ICE_BRICK_WALL);
+        addRecipe(Items.PACKED_ICE, Items.CHISELED_PACKED_ICE, 1, 1);
+
         addRecipe(Items.DRIPSTONE_BLOCK, Items.POINTED_DRIPSTONE, 1, 4);
         addRecipe(Items.SULFUR, Items.SULFUR_SPIKE, 1,4);
         addRecipe(Items.COBWEB, Items.STRING, 1, 9);
         addRecipe(Items.BAMBOO_PLANKS, Items.BAMBOO, 2, 9);
+
+        addRecipe(Items.SNOW_BLOCK, Items.SNOWBALL, 1, 4);
+        addRecipe(Items.SNOW_BLOCK, Items.SNOW, 1, 2);
+        addRecipe(Items.SNOW_BLOCK, Items.SNOW_BRICKS, 1, 1);
+        registerStoneFamily(Items.SNOW_BLOCK, Items.SNOW_BRICK_STAIRS, Items.SNOW_BRICK_SLAB, Items.SNOW_BRICK_WALL);
     }
 
     // --- HELPER METHODS ---

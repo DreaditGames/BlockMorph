@@ -2,26 +2,33 @@ package com.dreadit.client;
 
 import com.dreadit.MorphManager;
 import com.dreadit.MorphPayload;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import com.mojang.blaze3d.platform.InputConstants;
-import net.minecraft.client.gui.components.Tooltip;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class VariantMenuScreen extends Screen {
     private final Map<String, Integer> targetAmounts = new HashMap<>();
+    private final List<IconEntry> iconEntries = new ArrayList<>();
     private int startX, startY, columns;
     private final int buttonSize = 24;
     private List<Item> allOptions;
+    private Component titleText;
+    private Component helperText;
+
+    private record IconEntry(ItemStack stack, int x, int y, boolean canAfford, int displayQuantity) {}
 
     public VariantMenuScreen() {
         super(Component.literal("Variant Menu"));
@@ -30,6 +37,7 @@ public class VariantMenuScreen extends Screen {
     @Override
     protected void init() {
         super.init();
+        iconEntries.clear();
 
         if (this.minecraft == null || this.minecraft.player == null) return;
         ItemStack heldItem = this.minecraft.player.getMainHandItem();
@@ -52,13 +60,8 @@ public class VariantMenuScreen extends Screen {
         startX = (this.width / 2) - ((columns * buttonSize) / 2);
         startY = (this.height / 2) - ((rows * buttonSize) / 2);
 
-        Component titleText = Component.literal("BlockMorph");
-        Component helperText = Component.literal("Click: Target | Shift: Max | Scroll: Adjust Target");
-
-        this.addRenderableOnly((guiGraphics, mouseX, mouseY, partialTick) -> {
-            guiGraphics.centeredText(this.font, titleText, this.width / 2, startY - 30, 0xFFFFFFFF);
-            guiGraphics.centeredText(this.font, helperText, this.width / 2, startY - 15, 0xFFAAAAAA);
-        });
+        titleText = Component.literal("BlockMorph");
+        helperText = Component.literal("Click: Target | Shift: Max | Scroll: Adjust Target");
 
         int heldCost = (heldType == baseBlock) ? 1 : MorphManager.getDef(baseBlock, heldType).baseCost;
         int heldYield = (heldType == baseBlock) ? 1 : MorphManager.getDef(baseBlock, heldType).variantYield;
@@ -101,17 +104,29 @@ public class VariantMenuScreen extends Screen {
             optionButton.active = canAfford;
             this.addRenderableWidget(optionButton);
 
-            this.addRenderableOnly((guiGraphics, mouseX, mouseY, partialTick) -> {
-                int iconX = optionButton.getX() + 4;
-                int iconY = optionButton.getY() + 4;
-                guiGraphics.fakeItem(optionStack, iconX, iconY);
+            iconEntries.add(new IconEntry(optionStack, x + 4, y + 4, canAfford, displayQuantity));
+        }
+    }
 
-                if (canAfford) {
-                    guiGraphics.itemDecorations(this.font, optionStack, iconX, iconY, String.valueOf(displayQuantity));
-                } else {
-                    guiGraphics.fill(iconX, iconY, iconX + 16, iconY + 16, 0x80333333);
-                }
-            });
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+
+        if (titleText != null) {
+            graphics.centeredText(this.font, titleText, this.width / 2, startY - 30, 0xFFFFFFFF);
+        }
+        if (helperText != null) {
+            graphics.centeredText(this.font, helperText, this.width / 2, startY - 15, 0xFFAAAAAA);
+        }
+
+        for (IconEntry entry : iconEntries) {
+            graphics.fakeItem(entry.stack(), entry.x(), entry.y());
+
+            if (entry.canAfford()) {
+                graphics.itemDecorations(this.font, entry.stack(), entry.x(), entry.y(), String.valueOf(entry.displayQuantity()));
+            } else {
+                graphics.fill(entry.x(), entry.y(), entry.x() + 16, entry.y() + 16, 0x80333333);
+            }
         }
     }
 
@@ -157,6 +172,7 @@ public class VariantMenuScreen extends Screen {
         }
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
+
     @Override
     public boolean keyPressed(KeyEvent event) {
         if (event.key() == InputConstants.getKey("key.keyboard.v").getValue()) {
